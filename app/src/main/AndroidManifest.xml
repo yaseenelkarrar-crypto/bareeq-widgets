@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER_HINTS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".BareeqApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Bareeq"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Bareeq.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+
+        <activity
+            android:name=".ui.WallpaperPreviewActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Bareeq.Splash" />
+
+        <!-- 1. Clock & Hijri Date Glass Widget -->
+        <receiver
+            android:name=".widgets.ClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_clock_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_ALL" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_clock" />
+        </receiver>
+
+        <!-- 2. Prayer Times & Countdown Widget -->
+        <receiver
+            android:name=".widgets.PrayerWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_prayer_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_ALL" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_prayer" />
+        </receiver>
+
+        <!-- 3. Live Football Matches Widget -->
+        <receiver
+            android:name=".widgets.MatchesWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_matches_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_ALL" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_MATCHES" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_matches" />
+        </receiver>
+
+        <!-- 4. Weather Glass Widget -->
+        <receiver
+            android:name=".widgets.WeatherWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_weather_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_ALL" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_WEATHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_weather" />
+        </receiver>
+
+        <!-- 5. Azkar & Quran Verse Widget -->
+        <receiver
+            android:name=".widgets.AzkarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_azkar_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_ALL" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_NEXT_AZKAR" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_azkar" />
+        </receiver>
+
+        <!-- 6. Interactive Tasbeeh Counter Widget -->
+        <receiver
+            android:name=".widgets.TasbeehWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_tasbeeh_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_REFRESH_ALL" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_TASBEEH_INC" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_TASBEEH_RESET" />
+                <action android:name="com.bareeq.glasswidgets.ACTION_TASBEEH_NEXT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_tasbeeh" />
+        </receiver>
+
+        <!-- Refresh widgets after device reboot -->
+        <receiver
+            android:name=".widgets.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

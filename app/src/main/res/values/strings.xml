@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">بَرِيق</string>
+    <string name="app_subtitle">ودجت عربية فاخرة • ماتشات • خلفيات • ساعات</string>
+    <string name="widget_clock_name">بريق - الساعة والتاريخ الهجري</string>
+    <string name="widget_prayer_name">بريق - مواقيت الصلاة</string>
+    <string name="widget_matches_name">بريق - ماتشات اليوم المباشرة</string>
+    <string name="widget_weather_name">بريق - الطقس الزجاجي</string>
+    <string name="widget_azkar_name">بريق - الأذكار والآية</string>
+    <string name="widget_tasbeeh_name">بريق - السبحة التفاعلية</string>
+</resources>

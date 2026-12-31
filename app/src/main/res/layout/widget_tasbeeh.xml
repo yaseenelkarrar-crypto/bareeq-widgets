@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/widget_tasbeeh_name"
+        android:scaleType="fitXY" />
+
+    <!-- Tap center to increment -->
+    <TextView
+        android:id="@+id/tasbeeh_inc_zone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="26dp"
+        android:background="@android:color/transparent" />
+
+    <!-- Tap top to switch dhikr -->
+    <TextView
+        android:id="@+id/tasbeeh_next_zone"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:layout_gravity="top"
+        android:background="@android:color/transparent" />
+
+    <!-- Tap bottom to reset -->
+    <TextView
+        android:id="@+id/tasbeeh_reset_zone"
+        android:layout_width="match_parent"
+        android:layout_height="26dp"
+        android:layout_gravity="bottom"
+        android:background="@android:color/transparent" />
+</FrameLayout>
